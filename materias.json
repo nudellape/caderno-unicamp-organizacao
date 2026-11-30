@@ -1,0 +1,1634 @@
+{
+ "geral": [
+  {
+   "d": "2026-12-05",
+   "t": "Término das aulas do 2º semestre",
+   "tipo": "Aviso"
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Sem atividades na Unicamp (07 e 08/12)",
+   "tipo": "Sem aula"
+  },
+  {
+   "d": "2026-12-09",
+   "t": "Começa o período de exames (09 a 15/12)",
+   "tipo": "Aviso"
+  }
+ ],
+ "materias": [
+  {
+   "cod": "F328",
+   "plano": "F 328",
+   "nome": "Física Geral III",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#ff5a3c",
+   "prof": "Equipe de F 328 (aulas magnas e exploratórias com PEDs)",
+   "ementa": "Interações e campos elétricos, lei de Gauss, energia em interações elétricas, interações magnéticas e circuitos elétricos.",
+   "alertas": [
+    "As datas de provinhas e vistas mudam conforme o seu grupo (1, 2 ou 3). P2 e exame são iguais para todos.",
+    "Proibido calculadora, relógio digital e celular nas provas, mesmo desligados.",
+    "Frequência mínima de 75%, senão reprova sem direito a exame."
+   ],
+   "eventos": [
+    {
+     "d": "2026-10-14",
+     "t": "Prova 1",
+     "tipo": "Prova",
+     "peso": "40%"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Prova 2",
+     "tipo": "Prova",
+     "peso": "40%"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Vista da P2",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Exame",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "AM01",
+     "Eletrostática (cap. 1)"
+    ],
+    [
+     "AM02",
+     "Campo elétrico (cap. 2)"
+    ],
+    [
+     "AM03",
+     "Lei de Gauss (cap. 2)"
+    ],
+    [
+     "AM04",
+     "Potencial elétrico (cap. 3)"
+    ],
+    [
+     "AM05",
+     "Capacitores (cap. 4)"
+    ],
+    [
+     "AM06",
+     "Corrente, resistência e circuitos CC (cap. 5 e 6)"
+    ],
+    [
+     "AM07",
+     "Magnetismo (cap. 7)"
+    ],
+    [
+     "AM08",
+     "Campos magnéticos de cargas em movimento (cap. 8)"
+    ],
+    [
+     "AM09",
+     "Indução eletromagnética (cap. 9)"
+    ],
+    [
+     "AM10",
+     "Ondas eletromagnéticas (cap. 11)"
+    ],
+    [
+     "AM11",
+     "Correntes e oscilações eletromagnéticas (cap. 10)"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Bauer, Westfall e Dias. Física para Universitários. McGraw-Hill, 1ª ed., 2012 (livro-texto)"
+    ],
+    "comp": [
+     "Mazur. Principles and Practice of Physics. Pearson, 2015",
+     "Halliday, Resnick e Walker. Fundamentos de Física. LTC, 10ª ed., 2012",
+     "Jewett e Serway. Física para cientistas e engenheiros. Cengage, 2018",
+     "Purcell e Morin. Electricity and Magnetism. Cambridge, 3ª ed., 2013",
+     "Nussenzveig. Curso de Física Básica, vol. 3: Eletromagnetismo. Blücher, 1997"
+    ]
+   },
+   "formulas": [
+    [
+     "Lei de Coulomb",
+     "F = k·q₁·q₂ / r²   (k = 1/(4πε₀))"
+    ],
+    [
+     "Campo elétrico",
+     "E = F / q"
+    ],
+    [
+     "Lei de Gauss",
+     "∮ E·dA = Q_int / ε₀"
+    ],
+    [
+     "Potencial",
+     "ΔV = −∫ E·dl ;  V = k·q / r"
+    ],
+    [
+     "Capacitor",
+     "C = Q / V ;  placas: C = ε₀·A / d ;  U = C·V² / 2"
+    ],
+    [
+     "Lei de Ohm e potência",
+     "V = R·i ;  R = ρ·L / A ;  P = V·i"
+    ],
+    [
+     "Circuito RC",
+     "τ = R·C ;  q(t) = Q·(1 − e^(−t/τ))"
+    ],
+    [
+     "Força magnética",
+     "F = q·v × B ;  em fio: F = i·L × B"
+    ],
+    [
+     "Biot-Savart e Ampère",
+     "dB = (μ₀/4π)·i·dl × r̂ / r² ;  ∮ B·dl = μ₀·i_int"
+    ],
+    [
+     "Faraday",
+     "ε = −dΦ_B / dt ;  Φ_B = ∫ B·dA"
+    ],
+    [
+     "Oscilação LC",
+     "ω = 1 / √(L·C)"
+    ]
+   ],
+   "fazer": [
+    "Revisar AM07 a AM11 para a P2 (confira no Moodle quais aulas a P2 cobre).",
+    "Fazer a seleção semanal de exercícios do Moodle.",
+    "Resolver exercícios do livro-texto depois de cada aula magna."
+   ],
+   "media": {
+    "texto": "NA = 0,2·(A1 + A2)/2 + 0,8·(P1 + P2)/2. Aprovado se NA ≥ 5 e frequência ≥ 75% (o plano usa notas de 0 a 100: 50 lá é 5 aqui). Entre 2,5 e 5: exame, com NF = (NA + E)/2 ≥ 5.",
+    "escala": 100,
+    "aprov": 50,
+    "semExame": null,
+    "campos": [
+     [
+      "A1",
+      0.1,
+      "Provinha 1"
+     ],
+     [
+      "A2",
+      0.1,
+      "Provinha 2"
+     ],
+     [
+      "P1",
+      0.4,
+      "Prova 1"
+     ],
+     [
+      "P2",
+      0.4,
+      "Prova 2"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "EM406",
+   "plano": "EM-406",
+   "nome": "Resistência dos Materiais I",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#24476b",
+   "prof": "Prof. Renato Pavanello · PED Vitor Hugo Lopes Costa Lima",
+   "ementa": "Mecânica dos sólidos, esforços solicitantes, análise de tensão e deformação, leis constitutivas, barras, torção de eixos circulares e flexão de vigas. Aulas: quartas e sextas, 14h às 16h, sala EM20 (turma B).",
+   "alertas": [
+    "Atendimento do PED: quartas, 16h às 17h.",
+    "O exame também vale como prova substitutiva para faltas justificadas.",
+    "Os exercícios feitos em aula contam como presença."
+   ],
+   "eventos": [
+    {
+     "d": "2026-09-30",
+     "h": "14:00",
+     "t": "Prova 1",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-12-02",
+     "h": "14:00",
+     "t": "Prova 2",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-12-11",
+     "h": "14:00",
+     "t": "Exame final / Substitutiva",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "1",
+     "Introdução: equilíbrio, vínculos, carregamentos, diagrama de corpo livre"
+    ],
+    [
+     "2",
+     "Esforços internos: método das seções, equação diferencial de equilíbrio, funções de singularidade"
+    ],
+    [
+     "3",
+     "Barras: deformação, isostáticos e hiperestáticos, carregamento térmico, Saint-Venant"
+    ],
+    [
+     "4",
+     "Flexão de vigas: tensões, momento de inércia, deflexão, integração da equação da linha elástica"
+    ],
+    [
+     "5",
+     "Torção de seções circulares"
+    ],
+    [
+     "6",
+     "Estado de tensões: tensor de tensões, fórmula de Cauchy"
+    ],
+    [
+     "7",
+     "Estado de deformação: deformação infinitesimal, tensor de Cauchy"
+    ],
+    [
+     "8",
+     "Equações constitutivas: lei de Hooke generalizada, E, G e ν, deformação térmica"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Notas de aula do Prof. Renato Pavanello",
+     "Hibbeler. Resistência dos Materiais. Pearson, 2004"
+    ],
+    "comp": [
+     "Gere. Mecânica dos Materiais. Thomson, 2003",
+     "Popov. Engineering Mechanics of Solids. Prentice-Hall, 1990",
+     "Parnes. Solid Mechanics in Engineering. Wiley, 2001"
+    ]
+   },
+   "formulas": [
+    [
+     "Tensão normal",
+     "σ = N / A"
+    ],
+    [
+     "Deformação",
+     "ε = du / dx"
+    ],
+    [
+     "Lei de Hooke",
+     "σ = E·ε ;  G = E / (2·(1 + ν))"
+    ],
+    [
+     "Alongamento de barra",
+     "δ = N·L / (E·A)"
+    ],
+    [
+     "Deformação térmica",
+     "ε_T = α·ΔT"
+    ],
+    [
+     "Relações de viga",
+     "dV/dx = −q ;  dM/dx = V"
+    ],
+    [
+     "Tensão de flexão",
+     "σ = −M·y / I ;  retângulo: I = b·h³ / 12"
+    ],
+    [
+     "Linha elástica",
+     "E·I·v'' = M(x)"
+    ],
+    [
+     "Torção (seção circular)",
+     "τ = T·ρ / J ;  φ = T·L / (G·J) ;  J = π·d⁴ / 32"
+    ],
+    [
+     "Fórmula de Cauchy",
+     "t = σ·n"
+    ],
+    [
+     "Hooke generalizada",
+     "ε_x = [σ_x − ν·(σ_y + σ_z)] / E"
+    ]
+   ],
+   "fazer": [
+    "Estudar torção, estado de tensões, deformação e Hooke generalizada para a P2 (confirme com o professor o conteúdo).",
+    "Refazer as listas e os exercícios de aula."
+   ],
+   "media": {
+    "texto": "MC = (P1 + P2)/2. Aprovado se MC ≥ 5. Senão, exame: MFC = (MC + EX)/2 ≥ 5.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": null,
+    "campos": [
+     [
+      "P1",
+      0.5,
+      "Prova 1"
+     ],
+     [
+      "P2",
+      0.5,
+      "Prova 2"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA440",
+   "plano": "FA425",
+   "nome": "Instrumentação Básica",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#16707f",
+   "prof": "Profa. Barbara Teruel (responsável) e Prof. Eduardo Fernandes Nunes · PED Raquel Sanches Martins",
+   "ementa": "Conceitos de instrumentação, desempenho de instrumentos, simbologia, sensores (velocidade, deformação, temperatura, umidade, vazão, nível, pressão), aquisição de dados, filtros e processamento de sinais. Aulas às segundas e sextas.",
+   "alertas": [
+    "O PDF é da FA425, e na sua lista está FA440. Confira qual código é o da sua matrícula.",
+    "O plano não diz qual média dispensa do exame (ficou \"XXXXX\"). Pergunte ao professor."
+   ],
+   "eventos": [
+    {
+     "d": "2026-09-18",
+     "t": "Teste 1 + Lista 1 + Relatório AP I",
+     "tipo": "Prova",
+     "peso": "20% + 10% + 5%"
+    },
+    {
+     "d": "2026-11-06",
+     "t": "Teste 2 + Lista 2",
+     "tipo": "Prova",
+     "peso": "20% + 10%"
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Aula prática III e 3ª lista de exercícios",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Aula de exercícios: sinais, filtros e SAD",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Teste 3 + entrega da Lista 3 + Relatório AP III",
+     "tipo": "Prova",
+     "peso": "20% + 10% + 5%"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Exame",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "10/08",
+     "Apresentação e formas de avaliação"
+    ],
+    [
+     "14/08",
+     "Introdução à instrumentação"
+    ],
+    [
+     "17/08",
+     "Tipos de instrumentos"
+    ],
+    [
+     "21/08",
+     "Características estáticas"
+    ],
+    [
+     "24/08",
+     "Características dinâmicas"
+    ],
+    [
+     "28/08",
+     "Calibração de instrumentos"
+    ],
+    [
+     "31/08",
+     "Identificação e símbolos; 1ª lista"
+    ],
+    [
+     "11/09",
+     "Erros e incertezas"
+    ],
+    [
+     "14/09",
+     "Aula prática I: calibração"
+    ],
+    [
+     "18/09",
+     "Teste 1"
+    ],
+    [
+     "21/09",
+     "Sensores de deslocamento"
+    ],
+    [
+     "25/09",
+     "Sensores de velocidade"
+    ],
+    [
+     "28/09",
+     "Sensores de força: extensometria"
+    ],
+    [
+     "05/10",
+     "Sensores de temperatura e umidade"
+    ],
+    [
+     "09/10",
+     "Sensores de vazão"
+    ],
+    [
+     "16/10",
+     "Sensores de nível"
+    ],
+    [
+     "19/10",
+     "Sensores de pressão"
+    ],
+    [
+     "23/10",
+     "Aplicações agroindustriais; 2ª lista"
+    ],
+    [
+     "26/10",
+     "Aula prática II"
+    ],
+    [
+     "30/10",
+     "Exercícios"
+    ],
+    [
+     "06/11",
+     "Teste 2"
+    ],
+    [
+     "09/11",
+     "Sistemas de aquisição de dados (SAD)"
+    ],
+    [
+     "13/11",
+     "Processamento de sinais: filtros (1)"
+    ],
+    [
+     "16/11",
+     "Processamento de sinais: filtros (2)"
+    ],
+    [
+     "23/11",
+     "Aula prática III: SAD e sinais; 3ª lista"
+    ],
+    [
+     "27/11",
+     "Atuadores e válvulas"
+    ],
+    [
+     "30/11",
+     "Exercícios de sinais, filtros e SAD"
+    ],
+    [
+     "04/12",
+     "Teste 3"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Beckwith e Buck. Mechanical Measurements. Addison-Wesley, 1965",
+     "Bega et al. Instrumentação Industrial. Interciência, 2003",
+     "Doebelin. Measurement Systems: Application and Design. McGraw-Hill"
+    ],
+    "comp": [
+     "Regazzi, Pereira e Silva Jr. Soluções Práticas de Instrumentação e Automação. 3R, 2005",
+     "Silva, G. Instrumentação Industrial. FXS, 2005"
+    ]
+   },
+   "formulas": [
+    [
+     "Sensibilidade",
+     "S = Δsaída / Δentrada"
+    ],
+    [
+     "Erro relativo",
+     "e% = (medido − verdadeiro) / verdadeiro × 100"
+    ],
+    [
+     "Incerteza combinada",
+     "u_c = √(u₁² + u₂² + … )"
+    ],
+    [
+     "Extensômetro (gauge factor)",
+     "GF = (ΔR / R) / ε"
+    ],
+    [
+     "Termorresistência (RTD)",
+     "R = R₀·(1 + α·ΔT)"
+    ],
+    [
+     "Filtro RC (passa-baixa)",
+     "f_c = 1 / (2π·R·C)"
+    ],
+    [
+     "Ganho em decibéis",
+     "G_dB = 20·log₁₀(V_saída / V_entrada)"
+    ],
+    [
+     "Amostragem (Nyquist)",
+     "f_amostragem > 2·f_máx"
+    ],
+    [
+     "Resolução do conversor A/D",
+     "Δ = V_ref / 2ⁿ"
+    ],
+    [
+     "Válvula de controle",
+     "Q = C_v·√(ΔP / G)"
+    ]
+   ],
+   "fazer": [
+    "Teste 3 (sexta, 04/12): Bloco III, ou seja SAD, filtros, processamento de sinais, atuadores e válvulas.",
+    "Entregar a Lista 3 no mesmo dia.",
+    "Entregar o Relatório da Aula Prática III no mesmo dia."
+   ],
+   "media": {
+    "texto": "MP = Provas (60%) + Listas e relatórios (40%): 20% cada teste, 10% cada lista, 5% cada relatório. Exame em 14/12.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": 2.5,
+    "campos": [
+     [
+      "T1",
+      0.2,
+      "Teste 1"
+     ],
+     [
+      "T2",
+      0.2,
+      "Teste 2"
+     ],
+     [
+      "T3",
+      0.2,
+      "Teste 3"
+     ],
+     [
+      "L1",
+      0.1,
+      "Lista 1"
+     ],
+     [
+      "L2",
+      0.1,
+      "Lista 2"
+     ],
+     [
+      "L3",
+      0.1,
+      "Lista 3"
+     ],
+     [
+      "R1",
+      0.05,
+      "Relat. AP I"
+     ],
+     [
+      "R3",
+      0.05,
+      "Relat. AP III"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA564",
+   "plano": "FA443 / FA564",
+   "nome": "Barragens e Estradas de Terra",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#d9a441",
+   "prof": "Prof. Rodrigo Garozi da Silva (responsável) e Prof. José Teixeira Filho · PAD João Pedro Destro Alcântara",
+   "ementa": "Elementos de barragens de terra, parâmetros de projeto, resistência ao cisalhamento e deformabilidade dos solos, anteprojeto de pequena barragem, estradas vicinais, dimensionamento de reservatórios. Aulas às terças.",
+   "alertas": [
+    "A data do exame não foi marcada no plano (período de 09 a 15/12).",
+    "Nota menor que 2,5 na P1 ou na P2 leva para exame.",
+    "MP ≤ 2,5 reprova sem direito a exame."
+   ],
+   "eventos": [
+    {
+     "d": "2026-10-27",
+     "t": "Entrega do exercício de dimensionamento de reservatórios (EX)",
+     "tipo": "Entrega",
+     "peso": "31%"
+    },
+    {
+     "d": "2026-11-03",
+     "t": "Prova 1",
+     "tipo": "Prova",
+     "peso": "31%"
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Prova 2",
+     "tipo": "Prova",
+     "peso": "31%"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Teste 1 (aula de estradas de terra)",
+     "tipo": "Teste",
+     "peso": "7%"
+    }
+   ],
+   "aulas": [
+    [
+     "11/08",
+     "Introdução, tipos de barragens, elementos"
+    ],
+    [
+     "18/08",
+     "Crista, borda livre, taludes e proteção"
+    ],
+    [
+     "25/08",
+     "Índices físicos e plasticidade dos solos"
+    ],
+    [
+     "01/09",
+     "Aterros e compactação"
+    ],
+    [
+     "08/09",
+     "Estabilidade de taludes e cisalhamento"
+    ],
+    [
+     "15/09",
+     "Fluxo de água e permeabilidade"
+    ],
+    [
+     "22/09",
+     "Dimensionamento de reservatórios, parte 1"
+    ],
+    [
+     "29/09",
+     "Agroweek"
+    ],
+    [
+     "06/10",
+     "Dimensionamento de reservatórios, parte 2"
+    ],
+    [
+     "27/10",
+     "Cortinas de vedação, drenagem interna, drenos e poço de alívio"
+    ],
+    [
+     "03/11",
+     "P1"
+    ],
+    [
+     "10/11",
+     "Anteprojeto de barragens, parte 1"
+    ],
+    [
+     "17/11",
+     "Anteprojeto de barragens, parte 2"
+    ],
+    [
+     "24/11",
+     "P2"
+    ],
+    [
+     "01/12",
+     "Estradas de terra + Teste 1"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Carvalho, D. Barragens de Terra: uma introdução para graduação. 2025 (download gratuito no Google Drive do professor, link no plano)",
+     "Massad, F. Obras de Terra. Oficina de Textos, 2010",
+     "Pinto, C. S. Curso Básico de Mecânica dos Solos. Oficina de Textos, 2006"
+    ],
+    "comp": [
+     "Cruz, P. T. 100 Barragens Brasileiras. Oficina de Textos, 1996",
+     "Sandroni e Guidicini. Barragens de Terra e Enrocamento. Oficina de Textos, 2022",
+     "Eletrobrás. Critérios de Projeto Civil de Usinas Hidrelétricas, 2003",
+     "Massad, F. Mecânica dos Solos Experimental. Oficina de Textos, 2016",
+     "Santos et al. Estradas Vicinais de Terra. IPT/ABGE, 2019"
+    ]
+   },
+   "formulas": [
+    [
+     "Índice de vazios e porosidade",
+     "e = V_v / V_s ;  n = V_v / V = e / (1 + e)"
+    ],
+    [
+     "Umidade",
+     "w = P_água / P_sólidos"
+    ],
+    [
+     "Peso específico seco",
+     "γ_d = γ / (1 + w)"
+    ],
+    [
+     "Grau de saturação",
+     "S·e = w·G_s"
+    ],
+    [
+     "Lei de Darcy",
+     "Q = k·i·A ;  i = Δh / L"
+    ],
+    [
+     "Resistência ao cisalhamento (Mohr-Coulomb)",
+     "τ = c' + σ'·tg φ'"
+    ],
+    [
+     "Fator de segurança do talude",
+     "FS = resistência disponível / esforço atuante"
+    ]
+   ],
+   "fazer": [
+    "Teste 1 (terça, 01/12), na aula de estradas de terra.",
+    "Pedir ao professor a data do exame, se você precisar dele."
+   ],
+   "media": {
+    "texto": "MP = 0,31·P1 + 0,31·P2 + 0,31·EX + 0,07·T1. Aprovado se MP ≥ 5. MP ≤ 2,5 reprova. Senão, exame: MF = (MP + E)/2 ≥ 5.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": 2.5,
+    "campos": [
+     [
+      "P1",
+      0.31,
+      "Prova 1"
+     ],
+     [
+      "P2",
+      0.31,
+      "Prova 2"
+     ],
+     [
+      "EX",
+      0.31,
+      "Exercício"
+     ],
+     [
+      "T1",
+      0.07,
+      "Teste 1"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA622",
+   "plano": "FA445",
+   "nome": "Sistema Solo-Planta-Atmosfera",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#8c3b5c",
+   "prof": "Prof. José Teixeira Filho",
+   "ementa": "Relação solo-planta-atmosfera, radiação solar, temperatura, água no vegetal, balanço de energia, evapotranspiração, controle estomático, movimento da água no solo e na planta, tolerância ao déficit e ao excesso hídrico, balanço hídrico e hidrológico. Aulas às quartas.",
+   "alertas": [
+    "O PDF é da FA445, e na sua lista está FA622. Confira qual código é o da sua matrícula.",
+    "O plano marca a 2ª prova em 28/11/2026, que é um sábado. Como as aulas são às quartas, a data real deve ser 25/11. Confirme se ela já aconteceu.",
+    "O plano tem datas com erro de digitação (04/11/2025 e 18/10). A data do exame não foi marcada (período de 09 a 15/12)."
+   ],
+   "eventos": [
+    {
+     "d": "2026-10-07",
+     "t": "Primeira prova",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-11-28",
+     "t": "Segunda prova (data do plano: confirmar)",
+     "tipo": "Prova",
+     "peso": "50%"
+    }
+   ],
+   "aulas": [
+    [
+     "19/08",
+     "Introdução: relação solo-planta-atmosfera"
+    ],
+    [
+     "26/08",
+     "Homem e o sistema solo-planta-atmosfera: água"
+    ],
+    [
+     "02/09",
+     "Homem e o sistema solo-planta-atmosfera: água"
+    ],
+    [
+     "09/09",
+     "Água em equilíbrio com o solo-planta-atmosfera"
+    ],
+    [
+     "16/09",
+     "Água em equilíbrio (continuação)"
+    ],
+    [
+     "23/09",
+     "Água em equilíbrio (continuação)"
+    ],
+    [
+     "30/09",
+     "Água em equilíbrio (continuação)"
+    ],
+    [
+     "07/10",
+     "Primeira prova"
+    ],
+    [
+     "14/10",
+     "Movimentação da água na planta"
+    ],
+    [
+     "21/10",
+     "Movimentação da água na planta"
+    ],
+    [
+     "28/10",
+     "Relação solo-planta-atmosfera"
+    ],
+    [
+     "04/11",
+     "Relação solo-planta-atmosfera"
+    ],
+    [
+     "11/11",
+     "Relação solo-planta-atmosfera"
+    ],
+    [
+     "18/11",
+     "Relação solo-planta-atmosfera"
+    ],
+    [
+     "25/11",
+     "Segunda prova (provável)"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Jones, H. G. Plants and Microclimate. Cambridge, 1992",
+     "Monteith, J. L. Vegetation and the Atmosphere, vol. 1. Academic Press, 1975",
+     "Brutsaert, W. Evaporation into the Atmosphere. Kluwer, 1991"
+    ],
+    "comp": [
+     "Auger, Baudry e Fournier. Hiérarchies et échelles en écologie, 1992",
+     "Kozlowski, Kramer e Pallardy. The Physiological Ecology of Woody Plants, 1991",
+     "Musy e Soutter. Physique du Sol, 1991",
+     "Smith e Griffiths. Water Deficits, 1993",
+     "Zimmermann. Xylem Structure and the Ascent of Sap. Springer, 1983"
+    ]
+   },
+   "formulas": [
+    [
+     "Potencial da água",
+     "Ψ = Ψ_s + Ψ_p + Ψ_m + Ψ_g"
+    ],
+    [
+     "Potencial osmótico (van 't Hoff)",
+     "Ψ_s = −C·i·R·T"
+    ],
+    [
+     "Darcy-Buckingham (solo não saturado)",
+     "q = −K(θ)·dH / dz"
+    ],
+    [
+     "Balanço de energia",
+     "R_n = LE + H + G"
+    ],
+    [
+     "Balanço hídrico",
+     "P + I = ET + R + D ± ΔA"
+    ],
+    [
+     "Lei de Stefan-Boltzmann",
+     "E = ε·σ·T⁴"
+    ]
+   ],
+   "fazer": [
+    "Confirmar se a 2ª prova já foi feita e quando sai a nota.",
+    "Se precisar de exame, pedir a data ao professor."
+   ],
+   "media": {
+    "texto": "NF = (NP1 + NP2)/2. Aprovado se NF ≥ 5. Senão, exame (o plano não deixa clara a fórmula final; o padrão da Unicamp é (NF + NE)/2 ≥ 5).",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": null,
+    "campos": [
+     [
+      "NP1",
+      0.5,
+      "Prova 1"
+     ],
+     [
+      "NP2",
+      0.5,
+      "Prova 2"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA665",
+   "plano": "FA446 (mesmo programa da FA665)",
+   "nome": "Geotecnologias",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#5fbccc",
+   "prof": "Prof. Lucas Rios do Amaral · PED Lucas Felipe Alves de Araújo",
+   "ementa": "Cartografia básica, fotointerpretação, princípios físicos do sensoriamento remoto, sensores, imageamento orbital e aéreo, processamento digital de imagens e SIG. Aulas às quintas.",
+   "alertas": [
+    "Não há aula em 03/12.",
+    "O exame abrange todo o conteúdo do semestre.",
+    "Frequência abaixo de 75% reprova por falta."
+   ],
+   "eventos": [
+    {
+     "d": "2026-09-10",
+     "t": "P1",
+     "tipo": "Prova",
+     "peso": "33%"
+    },
+    {
+     "d": "2026-10-22",
+     "t": "P2",
+     "tipo": "Prova",
+     "peso": "33%"
+    },
+    {
+     "d": "2026-11-26",
+     "t": "P3",
+     "tipo": "Prova",
+     "peso": "34%"
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Não haverá aula",
+     "tipo": "Sem aula"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Exame",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "13/08",
+     "Apresentação e conceitos de geotecnologias"
+    ],
+    [
+     "20/08",
+     "SIG e cartografia digital: projeções, escalas, coordenadas"
+    ],
+    [
+     "27/08",
+     "GNSS: fontes de erro e exatidão posicional"
+    ],
+    [
+     "03/09",
+     "Palestra: geotecnologias em imóveis rurais"
+    ],
+    [
+     "10/09",
+     "P1"
+    ],
+    [
+     "17/09",
+     "Elementos de mapas, fotointerpretação e estereoscopia"
+    ],
+    [
+     "24/09",
+     "Princípios físicos do sensoriamento remoto"
+    ],
+    [
+     "08/10",
+     "Comportamento espectral de alvos e modelo digital de terreno"
+    ],
+    [
+     "15/10",
+     "Processamento digital: composições, índices de vegetação, correções"
+    ],
+    [
+     "22/10",
+     "P2"
+    ],
+    [
+     "29/10",
+     "Imageamento por drone e plano de voo"
+    ],
+    [
+     "05/11",
+     "Processamento de imagens de drone"
+    ],
+    [
+     "12/11",
+     "Classificação de imagens e séries temporais"
+    ],
+    [
+     "19/11",
+     "Palestra: sensoriamento remoto na agricultura"
+    ],
+    [
+     "26/11",
+     "P3"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Jensen. Sensoriamento Remoto do Ambiente. Parêntese, 2009",
+     "Formaggio e Sanches. Sensoriamento Remoto em Agricultura. Oficina de Textos, 2017",
+     "Alves e Silva. Geomática para levantamento de ambientes. UFLA, 2016"
+    ],
+    "comp": [
+     "Crosta. Processamento Digital de Imagens de Sensoriamento Remoto. IG/Unicamp, 1993",
+     "Molin, Amaral e Colaço. Agricultura de Precisão. Oficina de Textos, 2015",
+     "Moreira. Fundamentos do sensoriamento remoto. UFV, 2011",
+     "Queiroz et al. Agricultura Digital. Oficina de Textos, 2021",
+     "Zanotta, Ferreira e Zortea. Processamento de imagens de satélite. Oficina de Textos, 2019"
+    ]
+   },
+   "formulas": [
+    [
+     "Escala",
+     "E = d (mapa) / D (terreno)"
+    ],
+    [
+     "NDVI",
+     "NDVI = (NIR − Red) / (NIR + Red)"
+    ],
+    [
+     "Resolução no solo de drone (GSD)",
+     "GSD = H·p / f   (altura × tamanho do pixel / distância focal)"
+    ],
+    [
+     "Energia do fóton",
+     "E = h·c / λ"
+    ],
+    [
+     "Reflectância",
+     "ρ = energia refletida / energia incidente"
+    ]
+   ],
+   "fazer": [
+    "Se precisar de exame: quinta, 10/12, sobre todo o conteúdo."
+   ],
+   "media": {
+    "texto": "NP = 0,33·P1 + 0,33·P2 + 0,34·P3. Aprovado se NP ≥ 5. Senão, exame: NF = (NP + E)/2 ≥ 5.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": null,
+    "campos": [
+     [
+      "P1",
+      0.33,
+      "P1"
+     ],
+     [
+      "P2",
+      0.33,
+      "P2"
+     ],
+     [
+      "P3",
+      0.34,
+      "P3"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA680",
+   "plano": "FA680",
+   "nome": "Relação Trator-Implemento",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#f08c6e",
+   "prof": "Prof. Angel Pontin Garcia · PED Daniela Han",
+   "ementa": "Tensões no solo, forças em implementos de preparo, sistemas de preparo, acoplamento ao trator, mecânica veículo-solo, compactação, desempenho de pneus, patinagem e desempenho do conjunto trator-implemento. Aulas às quintas.",
+   "alertas": [
+    "A média tem um fator de correção FC que reduz a nota quando alguma prova fica abaixo de 5.",
+    "A data do exame não foi marcada (período de 09 a 15/12)."
+   ],
+   "eventos": [
+    {
+     "d": "2026-10-01",
+     "t": "Prova 1",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-11-19",
+     "t": "Prova 2",
+     "tipo": "Prova",
+     "peso": "50%"
+    }
+   ],
+   "aulas": [
+    [
+     "13/08",
+     "Introdução"
+    ],
+    [
+     "20/08",
+     "Propriedades físicas do solo"
+    ],
+    [
+     "27/08",
+     "Força em implementos: hastes"
+    ],
+    [
+     "03/09",
+     "Força em implementos: hastes"
+    ],
+    [
+     "10/09",
+     "Força em implementos: discos"
+    ],
+    [
+     "17/09",
+     "Força em implementos: discos"
+    ],
+    [
+     "24/09",
+     "Força em implementos: norma ASABE"
+    ],
+    [
+     "01/10",
+     "Prova 1"
+    ],
+    [
+     "08/10",
+     "Distribuição de massa em tratores"
+    ],
+    [
+     "15/10",
+     "Teoria da tração: modelo de Bekker"
+    ],
+    [
+     "22/10",
+     "Teoria da tração: modelo de Brixius"
+    ],
+    [
+     "29/10",
+     "Teoria da tração: modelo de Brixius"
+    ],
+    [
+     "05/11",
+     "Teoria da tração: modelo de Brixius"
+    ],
+    [
+     "12/11",
+     "Teoria da tração: pneus"
+    ],
+    [
+     "19/11",
+     "Prova 2"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Notas de aula",
+     "Normas ASABE (D497 e EP496)",
+     "Zoz e Grisso. Traction and Tractor Performance. ASABE"
+    ],
+    "comp": []
+   },
+   "formulas": [
+    [
+     "Força de tração na barra (ASABE)",
+     "D = F_i·[A + B·S + C·S²]·W·T"
+    ],
+    [
+     "Patinagem",
+     "s = 1 − v_real / v_teórica"
+    ],
+    [
+     "Número de mobilidade (Brixius)",
+     "B_n = (CI·b·d / W)·(1 + 5δ/h) / (1 + 3b/d)"
+    ],
+    [
+     "Eficiência de tração",
+     "TE = (NT·v) / (T·ω)"
+    ],
+    [
+     "Potência na barra",
+     "P = F·v"
+    ],
+    [
+     "Fator de correção da média",
+     "FC = 1 − Σ(|Pn − 5| / 10), só para provas abaixo de 5"
+    ]
+   ],
+   "fazer": [
+    "Se precisar de exame, pedir a data ao professor."
+   ],
+   "media": {
+    "texto": "MP = (0,5·P1 + 0,5·P2)·FC, com FC = 1 − Σ(|Pn − 5|/10) somando só as provas abaixo de 5. Exame: MF = 0,5·MP + 0,5·E.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": null,
+    "fc": true,
+    "campos": [
+     [
+      "P1",
+      0.5,
+      "Prova 1"
+     ],
+     [
+      "P2",
+      0.5,
+      "Prova 2"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA877",
+   "plano": "FA842 / FA877",
+   "nome": "Planejamento Agrícola",
+   "sem": "2026-2",
+   "onde": "Google Classroom",
+   "cor": "#2a9fb4",
+   "prof": "Prof. Nilson Arraes e Profa. Karina Braga Marsola · PED Thayná Cardoso · PAD Guilherme Dal Bó",
+   "ementa": "Gestão da empresa agrícola, papel do planejamento, planejamento do uso da terra (zoneamento), planejamento da produção e programação anual das atividades. Aulas às segundas. Vídeo-aulas e listas gabaritadas ficam no Google Classroom.",
+   "alertas": [
+    "Esta matéria usa o Google Classroom, não o Moodle.",
+    "O PAD tira dúvidas das listas, principalmente às vésperas de prova."
+   ],
+   "eventos": [
+    {
+     "d": "2026-09-26",
+     "t": "Visita técnica (sábado)",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-09-28",
+     "t": "Prova I (aulas 1 a 7)",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Prova II (aulas 9 a 13)",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Notas finais e preparação para o exame",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Exame",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "10/08",
+     "Apresentação e introdução"
+    ],
+    [
+     "17/08",
+     "Planejamento do uso da terra I"
+    ],
+    [
+     "24/08",
+     "Planejamento do uso da terra II"
+    ],
+    [
+     "31/08",
+     "Planejamento do uso da terra III"
+    ],
+    [
+     "14/09",
+     "Planejamento da produção I"
+    ],
+    [
+     "21/09",
+     "Planejamento da produção II"
+    ],
+    [
+     "26/09",
+     "Visita técnica"
+    ],
+    [
+     "28/09",
+     "Prova I"
+    ],
+    [
+     "05/10",
+     "Planejamento da produção III"
+    ],
+    [
+     "19/10",
+     "Planejamento da produção IV"
+    ],
+    [
+     "26/10",
+     "Planejamento da produção V"
+    ],
+    [
+     "09/11",
+     "Programação da produção I"
+    ],
+    [
+     "16/11",
+     "Programação da produção II"
+    ],
+    [
+     "23/11",
+     "Prova II"
+    ],
+    [
+     "30/11",
+     "Notas finais e preparação para o exame"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Brugnaro e Sbragia. Gerência agrícola em destilarias de álcool. IAA/Planalsucar, 1982"
+    ],
+    "comp": [
+     "Corrêa. Administração de produção e operações. Atlas, 2012",
+     "Wagner et al. Gestão e planejamento de unidades de produção agrícola. UFRGS, 2010",
+     "Batalha (coord.). Gestão Agroindustrial. Atlas, 2001",
+     "Zylbersztajn e Neves. Economia e Gestão dos Negócios Agroalimentares. Pioneira, 2000",
+     "Hoffmann et al. Administração da empresa agrícola. Pioneira, 1987",
+     "Noronha. Projetos agropecuários e administração financeira. Atlas, 1987"
+    ]
+   },
+   "formulas": [
+    [
+     "Produção planejada",
+     "Produção = área × produtividade"
+    ],
+    [
+     "Área necessária",
+     "Área = demanda / produtividade"
+    ],
+    [
+     "Capacidade de campo operacional",
+     "C_co = v·L·E_f / 10   (ha/h; v em km/h, L em m)"
+    ],
+    [
+     "Número de máquinas",
+     "n = área / (C_co × horas por dia × dias disponíveis)"
+    ]
+   ],
+   "fazer": [
+    "Segunda, 30/11: aula com as notas finais e a preparação para o exame. Vá para saber se você precisa do exame.",
+    "Rever as listas gabaritadas no Classroom."
+   ],
+   "media": {
+    "texto": "MP = (PI + PII)/2. Exame: MF = (MP + E)/2. O plano não escreve a média mínima; o padrão da Unicamp é 5.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": null,
+    "campos": [
+     [
+      "PI",
+      0.5,
+      "Prova I"
+     ],
+     [
+      "PII",
+      0.5,
+      "Prova II"
+     ]
+    ]
+   }
+  },
+  {
+   "cod": "FA673",
+   "plano": "FA673",
+   "nome": "Transferência de Calor e Massa",
+   "sem": "2026-2",
+   "onde": "Moodle",
+   "cor": "#e60012",
+   "prof": "Prof. Rafael Augustus de Oliveira · PAD Vitor Hugo Degan (plantão de dúvidas)",
+   "ementa": "Condução em regime permanente e transiente, radiação, convecção forçada e livre, trocadores de calor, fundamentos de transferência de massa, difusão, transferência interfacial e convectiva. Aulas às terças e quartas.",
+   "alertas": [
+    "A P3 vale 50% da média e o conteúdo é cumulativo (cai tudo).",
+    "Pode usar um livro de transferência de calor e massa nas partes \"com consulta\" da prova. Post-it só pequeno, para marcar página, sem anotações."
+   ],
+   "eventos": [
+    {
+     "d": "2026-09-23",
+     "t": "Prova 1",
+     "tipo": "Prova",
+     "peso": "25%"
+    },
+    {
+     "d": "2026-11-03",
+     "t": "Prova 2",
+     "tipo": "Prova",
+     "peso": "25%"
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Última aula: TM convectiva e regime transiente",
+     "tipo": "Aula"
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Prova 3 (cumulativa)",
+     "tipo": "Prova",
+     "peso": "50%"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Exame",
+     "tipo": "Exame"
+    }
+   ],
+   "aulas": [
+    [
+     "11/08",
+     "Introdução, leis básicas, mecanismos, propriedades"
+    ],
+    [
+     "18/08",
+     "Balanços, equação da taxa e da difusão de calor"
+    ],
+    [
+     "19/08",
+     "Condução 1D em RP, resistência térmica, radiação"
+    ],
+    [
+     "25/08",
+     "Condução 1D: sistemas radiais"
+    ],
+    [
+     "26/08",
+     "Condução 1D: geração de energia"
+    ],
+    [
+     "02/09",
+     "Condução transiente: capacitância global"
+    ],
+    [
+     "09/09",
+     "Condução transiente: efeitos espaciais"
+    ],
+    [
+     "16/09",
+     "Sistemas radiais com convecção"
+    ],
+    [
+     "22/09",
+     "Efeitos multidimensionais"
+    ],
+    [
+     "23/09",
+     "P1"
+    ],
+    [
+     "29/09",
+     "Convecção: fundamentos"
+    ],
+    [
+     "30/09",
+     "Convecção forçada: escoamento externo"
+    ],
+    [
+     "07/10",
+     "Convecção forçada: escoamento interno"
+    ],
+    [
+     "21/10",
+     "Convecção livre"
+    ],
+    [
+     "03/11",
+     "P2"
+    ],
+    [
+     "04/11",
+     "Superfícies estendidas (aletas)"
+    ],
+    [
+     "11/11",
+     "Trocadores de calor"
+    ],
+    [
+     "18/11",
+     "Fundamentos de transferência de massa"
+    ],
+    [
+     "24/11",
+     "Equações diferenciais de TM"
+    ],
+    [
+     "25/11",
+     "Difusão, lei de Fick, TM interfacial"
+    ],
+    [
+     "01/12",
+     "TM convectiva e regime transiente"
+    ],
+    [
+     "02/12",
+     "P3"
+    ]
+   ],
+   "biblio": {
+    "basica": [
+     "Incropera, DeWitt, Bergman e Lavine. Fundamentos de Transferência de Calor e de Massa. LTC, 6ª ed., 2008 (livro-texto)"
+    ],
+    "comp": [
+     "Welty, Wicks e Wilson. Fundamentals of Momentum, Heat and Mass Transfer. Wiley",
+     "Holman. Transferência de Calor. McGraw-Hill",
+     "Kreith. Princípios da Transmissão de Calor. Blücher, 1991",
+     "Pitts e Sissom. Heat Transfer (Schaum). McGraw-Hill",
+     "Kays e Crawford. Convective Heat and Mass Transfer. McGraw-Hill, 1980",
+     "Treybal. Mass Transfer Operations. McGraw-Hill"
+    ]
+   },
+   "formulas": [
+    [
+     "Lei de Fourier",
+     "q = −k·A·dT/dx"
+    ],
+    [
+     "Resistências térmicas",
+     "parede: R = L/(k·A) ;  convecção: R = 1/(h·A) ;  cilindro: R = ln(r₂/r₁)/(2π·k·L)"
+    ],
+    [
+     "Lei de Newton do resfriamento",
+     "q = h·A·(T_s − T_∞)"
+    ],
+    [
+     "Radiação",
+     "q = ε·σ·A·(T_s⁴ − T_viz⁴)"
+    ],
+    [
+     "Número de Biot e capacitância global",
+     "Bi = h·L_c / k (vale se Bi < 0,1) ;  (T − T_∞)/(T_i − T_∞) = exp(−t/τ), τ = ρ·V·c/(h·A)"
+    ],
+    [
+     "Adimensionais",
+     "Re = ρ·u·L/μ ;  Pr = ν/α ;  Nu = h·L/k ;  Ra = g·β·ΔT·L³/(ν·α)"
+    ],
+    [
+     "Trocador de calor",
+     "q = U·A·ΔT_ml ;  ΔT_ml = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂) ;  NTU = U·A/C_mín"
+    ],
+    [
+     "Lei de Fick",
+     "J_A = −D_AB·dC_A/dx"
+    ],
+    [
+     "Adimensionais de massa",
+     "Sc = ν/D_AB ;  Sh = h_m·L/D_AB"
+    ]
+   ],
+   "fazer": [
+    "Quarta, 02/12: P3, cumulativa e com peso 50%. É a prova mais pesada da semana.",
+    "Separar o livro de consulta (Incropera) e marcar as páginas com post-it pequeno.",
+    "Ir à última aula na terça, 01/12."
+   ],
+   "media": {
+    "texto": "MP = (P1 + P2 + 2·P3)/4. Aprovado se MP ≥ 5. Entre 2,5 e 5: exame. Abaixo de 2,5: sem exame. NF = (MP + E)/2.",
+    "escala": 10,
+    "aprov": 5,
+    "semExame": 2.5,
+    "campos": [
+     [
+      "P1",
+      0.25,
+      "Prova 1"
+     ],
+     [
+      "P2",
+      0.25,
+      "Prova 2"
+     ],
+     [
+      "P3",
+      0.5,
+      "Prova 3"
+     ]
+    ]
+   }
+  }
+ ]
+}
