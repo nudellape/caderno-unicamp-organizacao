@@ -187,3 +187,4 @@ textarea{min-height:200px;resize:vertical;border-radius:18px}
 .gvazio{color:#77736a;font-size:14px}
 @media(max-width:900px){.glayout{grid-template-columns:1fr}.gcat{position:static;max-height:none}#glista{max-height:60vh}.gnum{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.gsemana{--hh:40px;grid-template-columns:30px repeat(5,minmax(0,1fr));padding:8px 6px 10px 2px}.galmoco{left:34px;right:6px}.gbloco{padding:4px 4px;font-size:10px;border-radius:10px;border-left-width:3px}.gbloco b{font-size:11px}.gbloco span,.gbloco em{display:none}.gd{font-size:11px}.gx{display:none}.gbloco b small{display:none}.gnome input{flex-basis:100%;max-width:none}.gnome label{flex-basis:100%}}
+.w-hoje .hora{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700}
