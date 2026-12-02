@@ -221,7 +221,8 @@ function iniciarGrades() {
     { id: 'g3', nome: 'Máximo avanço', turmas: [...base, 'FA125-A', 'FA099-A'] } ] };
   if (!(E.grades && E.grades.lista && E.grades.lista.length)) E.grades = novas;
   E.grades.feitas ||= {};
-  if (!E.grades.feitas.dac) { E.grades.feitas.dac = 1; E.grades.lista.push({ id: 'gdac', nome: 'Matrícula DAC (25 créditos)', turmas: [...base, 'FA099-B'] }); E.grades.ativa = 'gdac'; salvar(); }
+  E.grades.lista.forEach(g => { if (g.nome === 'Matrícula DAC (25 créditos)') g.nome = 'Matrícula DAC'; });
+  if (!E.grades.feitas.dac) { E.grades.feitas.dac = 1; E.grades.lista.push({ id: 'gdac', nome: 'Matrícula DAC', turmas: [...base, 'FA099-B'] }); E.grades.ativa = 'gdac'; salvar(); }
 }
 const gAtiva = () => E.grades.lista.find(g => g.id === E.grades.ativa) || E.grades.lista[0];
 const turma = id => GRADE.turmas.find(t => t.id === id);
