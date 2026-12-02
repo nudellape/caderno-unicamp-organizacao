@@ -74,6 +74,7 @@ input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}inp
 .tipo{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px;background:#5a4a3014;color:var(--soft)}
 .tipo.Prova,.tipo.Exame,.tipo.Teste{background:#e600121a;color:#c40010}
 .tipo.Entrega{background:#2a9fb41f;color:#16707f}
+.tipo.Prazo{background:#d9a44133;color:#8a5f0f}
 .mgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .mcard{display:flex;flex-direction:column;gap:14px;background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .mcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px #0000000d,0 16px 36px #00000017}

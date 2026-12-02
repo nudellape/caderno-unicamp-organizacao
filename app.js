@@ -61,7 +61,7 @@ function linhaEvento(e) {
   const id = idEv(e.m, e), feito = !!E.feitos[id];
   return `<div class="item${feito ? ' feito' : ''}"><input type="checkbox" data-feito="${esc(id)}"${feito ? ' checked' : ''} aria-label="Marcar como feito">
   <div><div class="tt">${e.m ? chip(e.m) + ' ' : ''}${esc(e.t)}<span class="tipo ${esc(e.tipo)}">${esc(e.tipo)}</span></div>
-  <div class="sub">${e.m ? esc(e.m.nome) : 'Calendário da Unicamp'}${e.h ? ' · ' + esc(e.h) : ''}${e.peso ? ' · vale ' + esc(e.peso) : ''}</div></div></div>`;
+  <div class="sub">${e.m ? esc(e.m.nome) : e.fonte === 'DAC' ? 'Calendário da DAC' : 'Calendário da Unicamp'}${e.h ? ' · ' + esc(e.h) : ''}${e.peso ? ' · vale ' + esc(e.peso) : ''}</div></div></div>`;
 }
 function vInicio() {
   const hoje = hojeISO(), fim = somaDias(hoje, 6), fim2 = somaDias(hoje, 21);
@@ -106,7 +106,7 @@ function vCalendario() {
   let cels = '';
   for (let i = 0; i < 42; i++) {
     const d = new Date(ini); d.setDate(ini.getDate() + i); const s = iso(d);
-    const evs = (porDia[s] || []).map(e => { const c = e.m ? e.m.cor : '#2aa3bb'; return `<a class="ev" href="${e.m ? '#m-' + esc(e.m.cod) : '#inicio'}" title="${esc((e.m ? e.m.nome + ': ' : '') + e.t)}"><i style="background:${esc(c)}"></i><span>${e.m ? '<b>' + esc(e.m.cod) + '</b> ' : ''}${esc(e.t)}</span></a>`; }).join('');
+    const evs = (porDia[s] || []).map(e => { const c = e.m ? e.m.cor : e.tipo === 'Prazo' ? '#d9a441' : e.tipo === 'Sem aula' ? '#b9b4aa' : '#2a9fb4'; return `<a class="ev" href="${e.m ? '#m-' + esc(e.m.cod) : '#inicio'}" title="${esc((e.m ? e.m.nome + ': ' : '') + e.t)}"><i style="background:${esc(c)}"></i><span>${e.m ? '<b>' + esc(e.m.cod) + '</b> ' : ''}${esc(e.t)}</span></a>`; }).join('');
     cels += `<div class="cel${d.getMonth() !== mi ? ' fora' : ''}${s === hojeISO() ? ' hoje' : ''}"><span class="num">${d.getDate()}</span>${evs}</div>`;
   }
   return `<h1 class="titulo-pag">${MESES[mi][0].toUpperCase() + MESES[mi].slice(1)} <span style="color:var(--soft)">${a}</span></h1><div class="legenda"><button class="btn" data-mes="-1">Mês anterior</button><button class="btn" data-mes="1">Próximo mês</button></div>
@@ -214,7 +214,7 @@ function ics() {
     if (e.h) { const [h, mi] = e.h.split(':').map(Number), fim = String(h + 2).padStart(2, '0') + String(mi).padStart(2, '0'); L.push('DTSTART;TZID=America/Sao_Paulo:' + d + 'T' + e.h.replace(':', '') + '00', 'DTEND;TZID=America/Sao_Paulo:' + d + 'T' + fim + '00'); }
     else L.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + somaDias(e.d, 1).replace(/-/g, ''));
     L.push('SUMMARY:' + t(nome), 'DESCRIPTION:' + t((e.m ? e.m.nome : 'Calendário Unicamp') + (e.peso ? ' · vale ' + e.peso : '')));
-    if (/Prova|Teste|Entrega|Exame/.test(e.tipo)) L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + t(nome),'TRIGGER:-P1D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + t(nome),'TRIGGER:-PT3H','END:VALARM');
+    if (/Prova|Teste|Entrega|Exame|Prazo/.test(e.tipo)) L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + t(nome),'TRIGGER:-P1D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + t(nome),'TRIGGER:-PT3H','END:VALARM');
     L.push('END:VEVENT');
   });
   L.push('END:VCALENDAR');

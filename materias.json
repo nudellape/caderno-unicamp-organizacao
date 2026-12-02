@@ -14,6 +14,516 @@
    "d": "2026-12-09",
    "t": "Começa o período de exames (09 a 15/12)",
    "tipo": "Aviso"
+  },
+  {
+   "d": "2027-01-01",
+   "t": "Feriado: Confraternização Universal",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-01-04",
+   "t": "Sistema de Recuperação das disciplinas do 2º sem/2026 (até 30/01)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "Início das aulas de Férias de Verão",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-01-23",
+   "t": "DAC divulga relatórios de matrícula e integralização (1º sem/2027)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-01-30",
+   "t": "Último dia: sistema de Recuperação das disciplinas do 2º sem/2026",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-04",
+   "t": "Término das aulas de Férias de Verão",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-05",
+   "t": "Exames das Férias de Verão (até 11/02)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-06",
+   "t": "Sem atividades (Carnaval)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-07",
+   "t": "Sem atividades (Carnaval)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-08",
+   "t": "Sem atividades (Carnaval)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-09",
+   "t": "Sem atividades (Carnaval)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-10",
+   "t": "Sem atividades (Carnaval)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-14",
+   "t": "Alteração de matrícula do 1º sem/2027 no e-DAC (até 16/02)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-16",
+   "t": "Último dia: alteração de matrícula do 1º sem/2027 no e-DAC",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-02-22",
+   "t": "Início das aulas do 1º semestre de 2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-03-15",
+   "t": "Inscrição para teste de proficiência em língua estrangeira (até 19/03)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-03-25",
+   "t": "Sem atividades (Semana Santa)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-03-26",
+   "t": "Sem atividades (Semana Santa)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-03-27",
+   "t": "Sem atividades (Semana Santa)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-04-21",
+   "t": "Feriado: Tiradentes",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-04-26",
+   "t": "Último dia para desistir de disciplina do 1º sem/2027 (e-DAC)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-01",
+   "t": "Feriado: Dia do Trabalho",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-11",
+   "t": "Dia da Avaliação da Graduação: sem aula",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-17",
+   "t": "Último dia para trancar matrícula do 1º sem/2027 (e-DAC)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-27",
+   "t": "Sem atividades (Corpus Christi)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-28",
+   "t": "Sem atividades (Corpus Christi)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-05-29",
+   "t": "Sem atividades (Corpus Christi)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-06-21",
+   "t": "Inscrição para teste de proficiência, exceto língua (até 25/06)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-06-22",
+   "t": "DAC divulga o caderno de horários do 2º sem/2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-06-26",
+   "t": "Último dia de cumprimento da carga horária das disciplinas",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-06-28",
+   "t": "Semana de estudos (até 03/07)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-06-28",
+   "t": "Matrícula do 2º sem/2027 no e-DAC (até 21/07)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-03",
+   "t": "Último dia: semana de estudos",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-03",
+   "t": "Término das aulas do 1º semestre de 2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-05",
+   "t": "Período de exames do 1º sem/2027 (até 17/07)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-09",
+   "t": "Feriado: Revolução Constitucionalista",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-10",
+   "t": "Feriado: Revolução Constitucionalista",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-17",
+   "t": "Último dia de exames do 1º sem/2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-19",
+   "t": "Sistema de Recuperação do 1º sem/2027 (até 28/07)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-21",
+   "t": "Último dia: matrícula do 2º sem/2027 no e-DAC",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-28",
+   "t": "Último dia: sistema de Recuperação do 1º sem/2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-07-31",
+   "t": "DAC divulga relatórios de matrícula e integralização (2º sem/2027)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-01",
+   "t": "Alteração de matrícula do 2º sem/2027 no e-DAC (até 03/08)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-02",
+   "t": "Início das aulas do 2º semestre de 2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-03",
+   "t": "Último dia: alteração de matrícula do 2º sem/2027 no e-DAC",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-12",
+   "t": "Sem atividades no campus de Campinas",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-13",
+   "t": "Sem atividades no campus de Campinas",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-14",
+   "t": "Sem atividades no campus de Campinas",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-21",
+   "t": "Unicamp de Portas Abertas (UPA)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-08-30",
+   "t": "Inscrição para teste de proficiência em língua estrangeira (até 03/09)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-09-06",
+   "t": "Sem atividades (Independência)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-09-07",
+   "t": "Sem atividades (Independência)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-09-29",
+   "t": "Último dia para desistir de disciplina do 2º sem/2027 (e-DAC)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-06",
+   "t": "Dia da Avaliação da Graduação: sem aula",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-11",
+   "t": "Sem atividades (Nossa Senhora Aparecida)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-12",
+   "t": "Sem atividades (Nossa Senhora Aparecida)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-22",
+   "t": "Último dia para trancar matrícula do 2º sem/2027 (e-DAC)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-27",
+   "t": "DAC divulga o catálogo dos cursos de 2028",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-28",
+   "t": "Sem atividades (Dia do Funcionário Público)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-29",
+   "t": "Sem atividades (Dia do Funcionário Público)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-10-30",
+   "t": "Sem atividades (Dia do Funcionário Público)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-01",
+   "t": "Sem atividades (Finados)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-02",
+   "t": "Sem atividades (Finados)",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-10",
+   "t": "Congresso de Iniciação Científica (até 12/11; quem participa é dispensado da aula)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-15",
+   "t": "Feriado: Proclamação da República",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-20",
+   "t": "Feriado: Consciência Negra",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-26",
+   "t": "DAC divulga o caderno de horários do 1º sem/2028",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-11-29",
+   "t": "Inscrição para teste de proficiência, exceto língua (até 03/12)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-06",
+   "t": "Último dia de cumprimento da carga horária das disciplinas",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-07",
+   "t": "Semana de estudos (até 11/12)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-07",
+   "t": "Matrícula do 1º sem/2028 no e-DAC (até 22/12)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-08",
+   "t": "Feriado: Padroeira de Campinas",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-11",
+   "t": "Último dia: semana de estudos",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-11",
+   "t": "Término das aulas do 2º semestre de 2027",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-13",
+   "t": "Período de exames do 2º sem/2027 (até 18/12)",
+   "tipo": "Aviso",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-20",
+   "t": "Matrícula para as Férias de Verão de 2028 (até 22/12)",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-22",
+   "t": "Último dia: matrícula do 1º sem/2028 no e-DAC",
+   "tipo": "Prazo",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-24",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-25",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-26",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-27",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-28",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-29",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-30",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
+  },
+  {
+   "d": "2027-12-31",
+   "t": "Recesso escolar",
+   "tipo": "Sem aula",
+   "fonte": "DAC"
   }
  ],
  "materias": [
