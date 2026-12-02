@@ -8,6 +8,7 @@ let E = {}; try { E = JSON.parse(localStorage.getItem(CHAVE) || '{}') || {}; } c
 E.feitos ||= {}; E.estudados ||= {}; E.notas ||= {}; E.anotacoes ||= {}; E.extras ||= [];
 const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let GRADE = null, gBusca = '', gGrupo = 'Todas';
 let artifact = null, sample = null, downloads = null, timer = null, mesAtual = null, rascunho = null;
 
 const materias = () => { const m = {}; SEM.materias.forEach(x => m[x.cod] = x); E.extras.forEach(x => m[x.cod] = x); return Object.values(m); };
@@ -41,7 +42,7 @@ function salvar() {
 /* ---------- navegação ---------- */
 function nav() {
   const h = location.hash.slice(1) || 'inicio';
-  const itens = [['inicio','Esta semana'],['calendario','Calendário'],['materias','Matérias'],['backup','PDF e backup']];
+  const itens = [['inicio','Esta semana'],['calendario','Calendário'],['materias','Matérias'],['grade','Grade horária'],['backup','PDF e backup']];
   $('#nav').innerHTML = itens.map(([k,t]) => `<a href="#${k}"${h === k || (k === 'materias' && h.startsWith('m-')) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function render() {
@@ -51,6 +52,7 @@ function render() {
   if (h === 'calendario') v.innerHTML = vCalendario();
   else if (h === 'materias') v.innerHTML = vMaterias();
   else if (h === 'backup') v.innerHTML = vBackup();
+  else if (h === 'grade') { v.innerHTML = vGrade(); if (!GRADE) carregarGrade(); }
   else if (h.startsWith('m-') && porCod(h.slice(2))) v.innerHTML = vMateria(porCod(h.slice(2)));
   else v.innerHTML = vInicio();
   window.scrollTo(0, 0);
@@ -204,6 +206,99 @@ function baixar(nome, texto, tipo) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
+
+/* ---------- grade horária ---------- */
+const DSEM = ['', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+const CORG = {'1º semestre':'#5fbccc','3º semestre':'#16707f','5º semestre':'#2a9fb4','7º semestre':'#24476b','9º semestre':'#8c3b5c','Eletivas':'#d9a441','Fora de fase':'#f08c6e'};
+function carregarGrade() {
+  fetch('grade2027.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => { GRADE = d; if (location.hash === '#grade') desenharGrade(); })
+    .catch(() => { const v = $('#vista'); if (v) v.innerHTML = '<p class="aviso">Não consegui carregar a grade. Recarregue a página.</p>'; });
+}
+function iniciarGrades() {
+  if (E.grades && E.grades.lista && E.grades.lista.length) return;
+  const base = ['FA786-A','FA676-A','FA063-A','FA577-A','FA576-A','FA733-A','EM506-B','FA585-A','ET016-A'];
+  E.grades = { ativa: 'g3', catalogo: 'antigo', lista: [
+    { id: 'g2', nome: 'Graduação + estágio', turmas: [...base, 'FA099-B'] },
+    { id: 'g3', nome: 'Máximo avanço', turmas: [...base, 'FA125-A', 'FA099-A'] } ] };
+}
+const gAtiva = () => E.grades.lista.find(g => g.id === E.grades.ativa) || E.grades.lista[0];
+const turma = id => GRADE.turmas.find(t => t.id === id);
+const faixas = t => { const r = []; [1,2,3,4,5].forEach(d => { const hs = t.slots.filter(s => s[0] === d).map(s => s[1]).sort((a,b) => a-b); hs.forEach(h => { const u = r[r.length-1]; if (u && u.d === d && u.fim === h) u.fim = h + 1; else r.push({ d, ini: h, fim: h + 1 }); }); }); return r; };
+const horario = t => faixas(t).map(f => DSEM[f.d] + ' ' + f.ini + '–' + f.fim + 'h').join(' · ');
+function conflitos(lista) {
+  const ocup = {}, res = new Set(), pares = [];
+  lista.forEach(t => t.slots.forEach(([d,h]) => { const k = d + '-' + h; (ocup[k] ||= []).push(t); }));
+  Object.entries(ocup).forEach(([k, ts]) => { if (ts.length > 1) { ts.forEach(t => res.add(t.id)); const [d,h] = k.split('-'); pares.push({ d: +d, h: +h, ts }); } });
+  return { ids: res, pares };
+}
+function vGrade() {
+  iniciarGrades();
+  if (!GRADE) return '<h1 class="titulo-pag">Grade horária</h1><p>Carregando a grade da FEAGRI…</p>';
+  const g = gAtiva(), lista = g.turmas.map(turma).filter(Boolean), cf = conflitos(lista);
+  const horas = lista.reduce((s, t) => s + t.slots.length, 0);
+  const livres = [1,2,3,4,5].filter(d => !lista.some(t => t.slots.some(s => s[0] === d && s[1] < 12))).map(d => DSEM[d].toLowerCase());
+  const H0 = 8, H1 = 21;
+  let col = '';
+  for (let d = 1; d <= 5; d++) {
+    const blocos = [];
+    lista.forEach(t => faixas(t).filter(f => f.d === d).forEach(f => blocos.push({ t, ...f })));
+    blocos.sort((a, b) => a.ini - b.ini);
+    blocos.forEach(b => { const usadas = blocos.filter(o => o !== b && o.faixa !== undefined && o.ini < b.fim && b.ini < o.fim).map(o => o.faixa); let i = 0; while (usadas.includes(i)) i++; b.faixa = i; });
+    blocos.forEach(b => b.n = 1 + Math.max(...blocos.filter(o => o.ini < b.fim && b.ini < o.fim).map(o => o.faixa)));
+    col += `<div class="gcol" style="grid-column:${d + 1}">${blocos.map(b => { const ruim = cf.ids.has(b.t.id) && cf.pares.some(p => p.d === d && p.h >= b.ini && p.h < b.fim && p.ts.includes(b.t)); return `<div class="gbloco${ruim ? ' choque' : ''}" style="--c:${CORG[b.t.grupo] || '#2a9fb4'};top:calc(${b.ini - H0} * var(--hh));height:calc(${b.fim - b.ini} * var(--hh) - 4px);left:calc(${b.faixa} * 100% / ${b.n});width:calc(100% / ${b.n} - 4px)"><b>${esc(b.t.cod)}${b.t.turma ? ' <small>' + esc(b.t.turma) + '</small>' : ''}</b><span>${esc(b.t.nome || b.t.grupo)}</span><em>${b.ini}–${b.fim}h</em><button class="gx" data-gtira="${esc(b.t.id)}" aria-label="Tirar ${esc(b.t.cod)} da grade">×</button></div>`; }).join('')}</div>`;
+  }
+  const linhas = Array.from({ length: H1 - H0 }, (_, i) => `<div class="gh" style="grid-row:${i + 2}">${H0 + i}h</div>`).join('');
+  const cab = [1,2,3,4,5].map(d => `<div class="gd" style="grid-column:${d + 1}">${['','Segunda','Terça','Quarta','Quinta','Sexta'][d]}</div>`).join('');
+  const abas = E.grades.lista.map(x => `<button class="gaba"${x.id === g.id ? ' aria-current="true"' : ''} data-gaba="${esc(x.id)}">${esc(x.nome)}<small>${x.turmas.length}</small></button>`).join('');
+  const avisos = cf.pares.length ? `<div class="galerta"><b>Choque de horário</b>${[...new Map(cf.pares.map(p => [p.ts.map(t => t.id).sort().join('+') + p.d, p])).values()].map(p => `<p>${esc(p.ts.map(t => t.cod).join(' e '))} na ${['','segunda','terça','quarta','quinta','sexta'][p.d]} às ${p.h}h</p>`).join('')}</div>` : '';
+  return `<h1 class="titulo-pag">Grade horária</h1>
+  <p class="gsub">${esc(GRADE.semestre)} · FEAGRI. Monte quantas grades quiser e compare.</p>
+  <div class="gabas">${abas}<button class="gaba nova" data-gnova="1">+ Nova grade</button></div>
+  <div class="gnome"><label for="gnome">Nome desta grade</label><input id="gnome" value="${esc(g.nome)}"><button class="btn lil" data-gdup="1">Duplicar</button>${E.grades.lista.length > 1 ? '<button class="btn lil" data-gapaga="1">Apagar</button>' : ''}</div>
+  <div class="gnum"><div><span>Disciplinas</span><b>${lista.length}</b></div><div><span>Horas por semana</span><b>${horas}h</b></div><div class="${cf.pares.length ? 'mal' : 'bem'}"><span>Choques</span><b>${new Set(cf.pares.map(p => p.ts.map(t => t.id).sort().join('+'))).size}</b></div><div><span>Manhãs livres</span><b>${livres.length ? livres.join(', ') : 'nenhuma'}</b></div></div>
+  ${avisos}
+  <div class="glayout">
+    <div class="gsemana" style="--linhas:${H1 - H0}">${cab}${linhas}<div class="galmoco" style="top:calc(var(--cab) + (12 - ${H0}) * var(--hh))">almoço</div>${col}</div>
+    <aside class="gcat"><h2>Adicionar disciplina</h2>
+      <input id="gbusca" type="search" placeholder="Busque por código ou nome" value="${esc(gBusca)}" autocomplete="off">
+      <div class="gfiltros">${['Todas', ...Object.keys(CORG).filter(k => GRADE.turmas.some(t => t.grupo === k))].map(k => `<button data-ggrupo="${esc(k)}"${gGrupo === k ? ' aria-current="true"' : ''}>${esc(k.replace(' semestre', ' sem'))}</button>`).join('')}</div>
+      <label class="gcatalogo"><input type="checkbox" id="gcatalogo"${E.grades.catalogo === 'antigo' ? ' checked' : ''}> Só o meu catálogo (2017 a 2022, em preto no PDF)</label>
+      <div id="glista">${listaCat(g)}</div></aside>
+  </div>`;
+}
+function listaCat(g) {
+  const q = gBusca.trim().toLowerCase(), sel = new Set(g.turmas), lista = g.turmas.map(turma).filter(Boolean);
+  const itens = GRADE.turmas.filter(t => (gGrupo === 'Todas' || t.grupo === gGrupo) && (E.grades.catalogo !== 'antigo' || t.catalogo !== 'novo') && (!q || (t.cod + ' ' + t.nome).toLowerCase().includes(q.replace(/\s/g, '')) || t.nome.toLowerCase().includes(q)));
+  if (!itens.length) return '<p class="gvazio">Nada encontrado.</p>';
+  return itens.map(t => {
+    const tem = sel.has(t.id), choca = !tem && lista.some(o => o.cod !== t.cod && o.slots.some(s => t.slots.some(x => x[0] === s[0] && x[1] === s[1])));
+    return `<button class="gitem${tem ? ' tem' : ''}" data-gpoe="${esc(t.id)}" style="--c:${CORG[t.grupo]}" aria-pressed="${tem}">
+    <span class="gi-c"><b>${esc(t.cod)}</b>${t.turma ? ' turma ' + esc(t.turma) : ''}${t.catalogo === 'novo' ? ' <i class="gcat-n">2023+</i>' : ''}</span>
+    <span class="gi-n">${esc(t.nome || t.grupo)}</span><span class="gi-h">${esc(horario(t))}${choca ? ' · <i class="gchoca">choca</i>' : ''}</span>${t.obs ? `<span class="gi-o">${esc(t.obs)}</span>` : ''}
+    <span class="gi-b">${tem ? '✓' : '+'}</span></button>`;
+  }).join('');
+}
+function desenharGrade() { const v = $('#vista'), y = scrollY; v.innerHTML = vGrade(); scrollTo(0, y); }
+function mexerGrade(f) { f(gAtiva()); salvar(); desenharGrade(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-gaba],[data-gnova],[data-gdup],[data-gapaga],[data-ggrupo],[data-gpoe],[data-gtira]'); if (!b || !GRADE) return;
+  const d = b.dataset;
+  if (d.gaba) { E.grades.ativa = d.gaba; salvar(); desenharGrade(); }
+  else if (d.gnova || d.gdup) { const g = gAtiva(), id = 'g' + Date.now(); E.grades.lista.push({ id, nome: d.gdup ? g.nome + ' (cópia)' : 'Grade ' + (E.grades.lista.length + 1), turmas: d.gdup ? [...g.turmas] : [] }); E.grades.ativa = id; salvar(); desenharGrade(); }
+  else if (d.gapaga) { if (E.grades.lista.length < 2) return; E.grades.lista = E.grades.lista.filter(g => g.id !== E.grades.ativa); E.grades.ativa = E.grades.lista[0].id; salvar(); desenharGrade(); status('Grade apagada.'); }
+  else if (d.ggrupo) { gGrupo = d.ggrupo; desenharGrade(); }
+  else if (d.gtira) mexerGrade(g => g.turmas = g.turmas.filter(x => x !== d.gtira));
+  else if (d.gpoe) { const t = turma(d.gpoe); mexerGrade(g => { if (g.turmas.includes(t.id)) g.turmas = g.turmas.filter(x => x !== t.id); else g.turmas = [...g.turmas.filter(x => (turma(x) || {}).cod !== t.cod), t.id]; }); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'gbusca') { gBusca = e.target.value; $('#glista').innerHTML = listaCat(gAtiva()); }
+  if (e.target.id === 'gnome') { gAtiva().nome = e.target.value || 'Sem nome'; const a = document.querySelector('.gaba[aria-current]'); if (a) a.firstChild.textContent = gAtiva().nome; }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'gnome') salvar();
+  if (e.target.id === 'gcatalogo') { E.grades.catalogo = e.target.checked ? 'antigo' : 'todos'; salvar(); desenharGrade(); }
+});
+
 /* ---------- .ics ---------- */
 function ics() {
   const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Caderno da faculdade//PT','CALSCALE:GREGORIAN','X-WR-CALNAME:Faculdade','X-WR-TIMEZONE:America/Sao_Paulo'];
@@ -227,7 +322,7 @@ document.addEventListener('change', e => {
   if (a.dataset.feito) { E.feitos[a.dataset.feito] = a.checked || undefined; a.closest('.item').classList.toggle('feito', a.checked); salvar(); }
   if (a.dataset.est) { E.estudados[a.dataset.est] = a.checked || undefined; salvar(); }
   if (a.id === 'bk-arq' && a.files[0]) {
-    a.files[0].text().then(t => { const d = JSON.parse(t); if (!d || typeof d !== 'object') throw 0; E = Object.assign({ feitos: {}, estudados: {}, notas: {}, anotacoes: {}, extras: [] }, d); salvar(); status('Backup restaurado.'); })
+    a.files[0].text().then(t => { const d = JSON.parse(t); if (!d || typeof d !== 'object') throw 0; E = Object.assign({ feitos: {}, estudados: {}, notas: {}, anotacoes: {}, extras: [] }, d); if (location.hash === '#grade') render(); salvar(); status('Backup restaurado.'); })
       .catch(() => status('Esse arquivo não é um backup do caderno.'));
   }
 });
