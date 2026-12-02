@@ -94,7 +94,7 @@ function vInicio() {
       <div class="barras" role="img" aria-label="Quantidade de itens em cada um dos próximos 7 dias; barras vermelhas têm prova">${barras}</div></div>
     ${wProx}${wHoje}${wCheio}</section>
   ${bloco}
-  <h2>Depois disso</h2>${depois.length ? `<div class="depois">${depois.map(linhaEvento).join('')}</div>` : '<p>Nada marcado.</p>'}
+  <h2>Depois disso</h2>${depois.length ? Object.entries(depois.reduce((g, e) => ((g[e.d] ||= []).push(e), g), {})).map(([d, l]) => `<div class="dia" id="dia-${d}"><div class="d">${esc(rotulo(d))}<small>${quando(d)}</small></div>${l.map(linhaEvento).join('')}</div>`).join('') : '<p>Nada marcado.</p>'}
   <p style="margin-top:24px"><a class="btn" href="#backup">Levar as datas para a Agenda</a></p>`;
 }
 
