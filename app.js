@@ -215,11 +215,13 @@ function carregarGrade() {
     .catch(() => { const v = $('#vista'); if (v) v.innerHTML = '<p class="aviso">Não consegui carregar a grade. Recarregue a página.</p>'; });
 }
 function iniciarGrades() {
-  if (E.grades && E.grades.lista && E.grades.lista.length) return;
   const base = ['FA786-A','FA676-A','FA063-A','FA577-A','FA576-A','FA733-A','EM506-B','FA585-A','ET016-A'];
-  E.grades = { ativa: 'g3', catalogo: 'antigo', lista: [
+  const novas = { ativa: 'g3', catalogo: 'antigo', lista: [
     { id: 'g2', nome: 'Graduação + estágio', turmas: [...base, 'FA099-B'] },
     { id: 'g3', nome: 'Máximo avanço', turmas: [...base, 'FA125-A', 'FA099-A'] } ] };
+  if (!(E.grades && E.grades.lista && E.grades.lista.length)) E.grades = novas;
+  E.grades.feitas ||= {};
+  if (!E.grades.feitas.dac) { E.grades.feitas.dac = 1; E.grades.lista.push({ id: 'gdac', nome: 'Matrícula DAC (25 créditos)', turmas: [...base, 'FA099-B'] }); E.grades.ativa = 'gdac'; salvar(); }
 }
 const gAtiva = () => E.grades.lista.find(g => g.id === E.grades.ativa) || E.grades.lista[0];
 const turma = id => GRADE.turmas.find(t => t.id === id);
@@ -245,7 +247,7 @@ function vGrade() {
     blocos.sort((a, b) => a.ini - b.ini);
     blocos.forEach(b => { const usadas = blocos.filter(o => o !== b && o.faixa !== undefined && o.ini < b.fim && b.ini < o.fim).map(o => o.faixa); let i = 0; while (usadas.includes(i)) i++; b.faixa = i; });
     blocos.forEach(b => b.n = 1 + Math.max(...blocos.filter(o => o.ini < b.fim && b.ini < o.fim).map(o => o.faixa)));
-    col += `<div class="gcol" style="grid-column:${d + 1}">${blocos.map(b => { const ruim = cf.ids.has(b.t.id) && cf.pares.some(p => p.d === d && p.h >= b.ini && p.h < b.fim && p.ts.includes(b.t)); return `<div class="gbloco${ruim ? ' choque' : ''}" style="--c:${CORG[b.t.grupo] || '#2a9fb4'};top:calc(${b.ini - H0} * var(--hh));height:calc(${b.fim - b.ini} * var(--hh) - 4px);left:calc(${b.faixa} * 100% / ${b.n});width:calc(100% / ${b.n} - 4px)"><b>${esc(b.t.cod)}${b.t.turma ? ' <small>' + esc(b.t.turma) + '</small>' : ''}</b><span>${esc(b.t.nome || b.t.grupo)}</span><em>${b.ini}–${b.fim}h</em><button class="gx" data-gtira="${esc(b.t.id)}" aria-label="Tirar ${esc(b.t.cod)} da grade">×</button></div>`; }).join('')}</div>`;
+    col += `<div class="gcol" style="grid-column:${d + 1}">${blocos.map(b => { const ruim = cf.ids.has(b.t.id) && cf.pares.some(p => p.d === d && p.h >= b.ini && p.h < b.fim && p.ts.includes(b.t)); return `<div class="gbloco${ruim ? ' choque' : ''}" style="--c:${CORG[b.t.grupo] || '#2a9fb4'};top:calc(${b.ini - H0} * var(--hh));height:calc(${b.fim - b.ini} * var(--hh) - 4px);left:calc(${b.faixa} * 100% / ${b.n});width:calc(100% / ${b.n} - 4px)"><b>${esc(b.t.cod)}${b.t.turma ? ' <small>' + esc(b.t.turma) + '</small>' : ''}</b><span>${esc(b.t.nome || b.t.grupo)}</span><em>${b.ini}–${b.fim}h${b.t.sala ? ' · ' + esc(b.t.sala) : ''}</em><button class="gx" data-gtira="${esc(b.t.id)}" aria-label="Tirar ${esc(b.t.cod)} da grade">×</button></div>`; }).join('')}</div>`;
   }
   const linhas = Array.from({ length: H1 - H0 }, (_, i) => `<div class="gh" style="grid-row:${i + 2}">${H0 + i}h</div>`).join('');
   const cab = [1,2,3,4,5].map(d => `<div class="gd" style="grid-column:${d + 1}">${['','Segunda','Terça','Quarta','Quinta','Sexta'][d]}</div>`).join('');
@@ -255,7 +257,7 @@ function vGrade() {
   <p class="gsub">${esc(GRADE.semestre)} · FEAGRI. Monte quantas grades quiser e compare.</p>
   <div class="gabas">${abas}<button class="gaba nova" data-gnova="1">+ Nova grade</button></div>
   <div class="gnome"><label for="gnome">Nome desta grade</label><input id="gnome" value="${esc(g.nome)}"><button class="btn lil" data-gdup="1">Duplicar</button>${E.grades.lista.length > 1 ? '<button class="btn lil" data-gapaga="1">Apagar</button>' : ''}</div>
-  <div class="gnum"><div><span>Disciplinas</span><b>${lista.length}</b></div><div><span>Horas por semana</span><b>${horas}h</b></div><div class="${cf.pares.length ? 'mal' : 'bem'}"><span>Choques</span><b>${new Set(cf.pares.map(p => p.ts.map(t => t.id).sort().join('+'))).size}</b></div><div><span>Manhãs livres</span><b>${livres.length ? livres.join(', ') : 'nenhuma'}</b></div></div>
+  <div class="gnum"><div><span>Disciplinas</span><b>${lista.length}</b></div><div><span>Créditos</span><b>${lista.reduce((s, t) => s + (t.cr || 0), 0)}${lista.some(t => !t.cr) ? '<small> + ?</small>' : ''}</b></div><div><span>Horas por semana</span><b>${horas}h</b></div><div class="${cf.pares.length ? 'mal' : 'bem'}"><span>Choques</span><b>${new Set(cf.pares.map(p => p.ts.map(t => t.id).sort().join('+'))).size}</b></div><div><span>Manhãs livres</span><b>${livres.length ? livres.join(', ') : 'nenhuma'}</b></div></div>
   ${avisos}
   <div class="glayout">
     <div class="gsemana" style="--linhas:${H1 - H0}">${cab}${linhas}<div class="galmoco" style="top:calc(var(--cab) + (12 - ${H0}) * var(--hh))">almoço</div>${col}</div>
@@ -273,7 +275,7 @@ function listaCat(g) {
   return itens.map(t => {
     const tem = sel.has(t.id), choca = !tem && lista.some(o => o.cod !== t.cod && o.slots.some(s => t.slots.some(x => x[0] === s[0] && x[1] === s[1])));
     return `<button class="gitem${tem ? ' tem' : ''}" data-gpoe="${esc(t.id)}" style="--c:${CORG[t.grupo]}" aria-pressed="${tem}">
-    <span class="gi-c"><b>${esc(t.cod)}</b>${t.turma ? ' turma ' + esc(t.turma) : ''}${t.catalogo === 'novo' ? ' <i class="gcat-n">2023+</i>' : ''}</span>
+    <span class="gi-c"><b>${esc(t.cod)}</b>${t.turma ? ' turma ' + esc(t.turma) : ''}${t.cr ? ' · ' + t.cr + ' créditos' : ''}${t.catalogo === 'novo' ? ' <i class="gcat-n">2023+</i>' : ''}</span>
     <span class="gi-n">${esc(t.nome || t.grupo)}</span><span class="gi-h">${esc(horario(t))}${choca ? ' · <i class="gchoca">choca</i>' : ''}</span>${t.obs ? `<span class="gi-o">${esc(t.obs)}</span>` : ''}
     <span class="gi-b">${tem ? '✓' : '+'}</span></button>`;
   }).join('');
