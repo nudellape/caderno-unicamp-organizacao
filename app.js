@@ -249,6 +249,6 @@ document.addEventListener('click', async e => {
   if (b.id === 'bk-baixar') { baixar('caderno-backup-' + hojeISO() + '.json', JSON.stringify(E, null, 1), 'application/json'); status('Backup baixado.'); }
 });
 window.addEventListener('hashchange', render);
-fetch('materias.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { SEM = d; render(); })
+fetch('materias.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => { SEM = d; render(); })
   .catch(() => { $('#vista').innerHTML = '<p class="aviso">Não consegui carregar as matérias. Recarregue a página.</p>'; });
 }
