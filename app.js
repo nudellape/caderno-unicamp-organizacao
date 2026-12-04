@@ -28,7 +28,9 @@ const idEv = (m, e) => (m ? m.cod : 'geral') + '|' + e.d + '|' + e.t;
 
 function eventos() {
   const lista = SEM.geral.map(e => ({...e, m: null}));
-  materias().forEach(m => (m.eventos || []).forEach(e => lista.push({...e, m})));
+  const hoje = hojeISO();
+  // Matéria fechada (passei ou reprovei): o que ainda vinha pela frente, como o exame, sai da agenda.
+  materias().forEach(m => (m.eventos || []).forEach(e => { if (!(fechada(m) && e.d >= hoje)) lista.push({...e, m}); }));
   return lista.sort((a,b) => (a.d + (a.h||'99')).localeCompare(b.d + (b.h||'99')));
 }
 
@@ -117,6 +119,15 @@ function vCalendario() {
 }
 
 /* ---------- matérias ---------- */
+const SITUACOES = [['passei', 'Passei'], ['exame', 'Vou para exame'], ['reprovei', 'Reprovei']];
+const situacao = m => (E.situacao || {})[m.cod] || '';
+const fechada = m => /^(passei|reprovei)$/.test(situacao(m));
+function botoesSituacao(m) {
+  const s = situacao(m);
+  let sug = '';
+  try { const r = m.media && m.media.campos ? resultado(m) : null; sug = r && r.selo === 'Aprovado' ? 'passei' : r && r.selo === 'Exame' ? 'exame' : r && r.selo === 'Reprovado' ? 'reprovei' : ''; } catch (x) {}
+  return `<div class="msit" role="group" aria-label="Como terminou ${esc(m.cod)}">${SITUACOES.map(([k, t]) => `<button type="button" class="sit ${k}${s === k ? ' on' : ''}${!s && sug === k ? ' sug' : ''}" data-sit="${esc(m.cod)}" data-v="${k}" aria-pressed="${s === k}"${!s && sug === k ? ' title="É o que a conta das suas notas diz"' : ''}>${t}</button>`).join('')}</div>`;
+}
 function vMaterias() {
   const hoje = hojeISO();
   const prox = m => { const l = (m.eventos || []).filter(e => e.d >= hoje && e.tipo !== 'Sem aula').sort((a,b) => a.d.localeCompare(b.d)); return l.find(e => /Prova|Exame|Teste|Entrega/.test(e.tipo)) || l[0]; };
@@ -124,15 +135,18 @@ function vMaterias() {
     const p = prox(m), tot = (m.aulas || []).length, feitos = (m.aulas || []).filter((_, i) => E.estudados[m.cod + '|' + i]).length, pct = tot ? feitos / tot : 0;
     const urg = p && /Prova|Exame|Teste|Entrega/.test(p.tipo), f = p ? faltam(p.d) : 0;
     const C = 2 * Math.PI * 12;
-    return `<a class="mcard" href="#m-${esc(m.cod)}" style="--c:${esc(m.cor)}">
+    const s = situacao(m);
+    return `<div class="mcard${fechada(m) ? ' fim' : ''}" style="--c:${esc(m.cor)}"><a class="mlink" href="#m-${esc(m.cod)}">
       <div class="mtopo"><span class="micone">${esc(sigla(m))}</span><span><span class="mcod">${esc(m.cod)}</span><span class="mnome">${esc(m.nome)}</span></span><span class="monde">${esc(m.onde || '')}</span></div>
       <div class="mtick${urg ? ' urg' : ''}">${p ? `<span class="cnt">${f === 0 ? 'hoje' : f}${f ? `<small>${f === 1 ? 'dia' : 'dias'}</small>` : ''}</span><span><span class="mquando">${esc(rotulo(p.d))}</span><span class="mtt">${esc(p.t)}</span></span>` : '<span class="cnt">–</span><span><span class="mquando">Sem prazos</span><span class="mtt">Nada marcado pela frente</span></span>'}</div>
-      <div class="mrodape"><svg class="anel" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="${esc(m.cor)}" stroke-width="4" stroke-linecap="round" stroke-opacity="${pct ? 1 : 0}" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${feitos} de ${tot} assuntos estudados</div></a>`;
+      <div class="mrodape"><svg class="anel" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="${esc(m.cor)}" stroke-width="4" stroke-linecap="round" stroke-opacity="${pct ? 1 : 0}" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${feitos} de ${tot} assuntos estudados</div></a>${s ? `<span class="mselo ${s}">${esc(SITUACOES.find(x => x[0] === s)[1])}</span>` : ''}${botoesSituacao(m)}</div>`;
   };
-  const grupos = {}; materias().forEach(m => (grupos[m.sem || 'Sem semestre'] ||= []).push(m));
+  const grupos = {}, prontas = []; materias().forEach(m => fechada(m) ? prontas.push(m) : (grupos[m.sem || 'Sem semestre'] ||= []).push(m));
   const chave = m => { const p = prox(m); return p ? p.d : '9999'; };
   return `<h1 class="titulo-pag">Matérias</h1><p class="sub">Da que tem prazo mais perto para a mais tranquila.</p>` +
-    Object.entries(grupos).sort().reverse().map(([s, l]) => `<h2>${esc(s)}</h2><div class="mgrade">${l.sort((x, y) => chave(x).localeCompare(chave(y))).map(card).join('')}</div>`).join('') +
+    `<p class="sub">No fim do semestre, marque em cada matéria se você <b>passou</b>, vai para <b>exame</b> ou <b>reprovou</b>. As que você fechar saem da lista e da agenda; as de exame continuam.</p>` +
+    Object.entries(grupos).sort().reverse().map(([s, l]) => `<h2>${esc(s)}</h2><div class="mgrade">${l.sort((x, y) => (situacao(y) === 'exame') - (situacao(x) === 'exame') || chave(x).localeCompare(chave(y))).map(card).join('')}</div>`).join('') +
+    (prontas.length ? `<details class="fechadas"><summary>Matérias fechadas (${prontas.length})</summary><div class="mgrade">${prontas.map(card).join('')}</div></details>` : '') +
     `<p style="margin-top:28px"><a class="btn pri" href="#backup">Adicionar matéria por PDF</a></p>`;
 }
 function calculadora(m) {
@@ -174,6 +188,7 @@ function vMateria(m) {
   const ests = E.estudados;
   const lista = (t, l) => l && l.length ? `<h3>${t}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   return `<div class="cab"><div class="selo" style="--c:${esc(m.cor)}">${esc(sigla(m))}</div><div><h1>${esc(m.nome)}</h1><div class="sub">${esc(m.sem || '')} · ${esc(m.onde || '')}${m.plano && m.plano !== m.cod ? ' · plano de aula: ' + esc(m.plano) : ''}</div><div class="sub">${esc(m.prof || '')}</div></div></div>
+  <section class="sec sitsec"><h2>Como terminou</h2>${botoesSituacao(m)}</section>
   ${(m.alertas || []).length ? `<div class="aviso">${m.alertas.map(a => '<div>' + esc(a) + '</div>').join('')}</div>` : ''}
   <div class="duas">
    <section class="sec"><h2>O que fazer</h2><ul>${(m.fazer || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Nada pendente.</li>'}</ul></section>
@@ -284,6 +299,8 @@ function listaCat(g) {
 function desenharGrade() { const v = $('#vista'), y = scrollY; v.innerHTML = vGrade(); scrollTo(0, y); }
 function mexerGrade(f) { f(gAtiva()); salvar(); desenharGrade(); }
 document.addEventListener('click', e => {
+  const sb = e.target.closest('[data-sit]');
+  if (sb) { e.preventDefault(); E.situacao ||= {}; const c = sb.dataset.sit, v = sb.dataset.v; if (E.situacao[c] === v) delete E.situacao[c]; else E.situacao[c] = v; salvar(); const y = scrollY; render(); scrollTo(0, y); return; }
   const b = e.target.closest('[data-gaba],[data-gnova],[data-gdup],[data-gapaga],[data-ggrupo],[data-gpoe],[data-gtira]'); if (!b || !GRADE) return;
   const d = b.dataset;
   if (d.gaba) { E.grades.ativa = d.gaba; salvar(); desenharGrade(); }

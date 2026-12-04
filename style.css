@@ -188,3 +188,19 @@ textarea{min-height:200px;resize:vertical;border-radius:18px}
 @media(max-width:900px){.glayout{grid-template-columns:1fr}.gcat{position:static;max-height:none}#glista{max-height:60vh}.gnum{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.gsemana{--hh:40px;grid-template-columns:30px repeat(5,minmax(0,1fr));padding:8px 6px 10px 2px}.galmoco{left:34px;right:6px}.gbloco{padding:4px 4px;font-size:10px;border-radius:10px;border-left-width:3px}.gbloco b{font-size:11px}.gbloco span,.gbloco em{display:none}.gd{font-size:11px}.gx{display:none}.gbloco b small{display:none}.gnome input{flex-basis:100%;max-width:none}.gnome label{flex-basis:100%}}
 .w-hoje .hora{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700}
+
+/* situação final da matéria */
+.mcard{position:relative}.mlink{display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none}
+.msit{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #1d232614;padding-top:12px}
+.sit{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid #1d232624;background:transparent;color:var(--ink);cursor:pointer}
+.sit:hover{background:#1d23260d}
+.sit.sug{border-style:dashed;border-color:#1d232666}
+.sit.on.passei{background:#1f9d6b;border-color:#1f9d6b;color:#fff}
+.sit.on.exame{background:var(--red);border-color:var(--red);color:#fff}
+.sit.on.reprovei{background:#5d5a52;border-color:#5d5a52;color:#fff}
+.mselo{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+.mselo.passei{background:#1f9d6b}.mselo.exame{background:var(--red)}.mselo.reprovei{background:#5d5a52}
+.mcard.fim{opacity:.75}.mcard.fim .mtick{display:none}
+.fechadas{margin-top:28px}.fechadas summary{cursor:pointer;font-weight:700;font-size:18px;margin-bottom:14px}
+.sitsec .msit{border-top:0;padding-top:0}
+.mcard:has(.mselo) .monde{visibility:hidden}
