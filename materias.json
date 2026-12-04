@@ -1273,25 +1273,20 @@
     "Pedir ao professor a data do exame, se você precisar dele."
    ],
    "media": {
-    "texto": "MP = 0,31·P1 + 0,31·P2 + 0,31·EX + 0,07·T1. Aprovado se MP ≥ 5. MP ≤ 2,5 reprova. Senão, exame: MF = (MP + E)/2 ≥ 5.",
+    "texto": "MP = 0,465·P1 + 0,465·P2 + 0,07·T1 (o exercício saiu e o peso dele foi dividido entre as provas). Aprovado se MP ≥ 5. MP ≤ 2,5 reprova. Senão, exame: MF = (MP + E)/2 ≥ 5.",
     "escala": 10,
     "aprov": 5,
     "semExame": 2.5,
     "campos": [
      [
       "P1",
-      0.31,
+      0.465,
       "Prova 1"
      ],
      [
       "P2",
-      0.31,
+      0.465,
       "Prova 2"
-     ],
-     [
-      "EX",
-      0.31,
-      "Exercício"
      ],
      [
       "T1",
