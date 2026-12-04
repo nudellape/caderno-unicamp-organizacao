@@ -119,14 +119,26 @@ function vCalendario() {
 }
 
 /* ---------- matérias ---------- */
-const SITUACOES = [['passei', 'Passei'], ['exame', 'Vou para exame'], ['reprovei', 'Reprovei']];
-const situacao = m => (E.situacao || {})[m.cod] || '';
+const SITUACOES = [['passei', 'Passei'], ['exame', 'Exame'], ['reprovei', 'Reprovei']];
+function sitAuto(m) {
+  try {
+    if (!m.media || !m.media.campos) return null;
+    const r = resultado(m);
+    const v = r.selo === 'Aprovado' || r.selo === 'Já garantido' ? 'passei' : r.selo === 'Exame' || r.selo === 'Mire no exame' ? 'exame' : r.selo === 'Reprovado' ? 'reprovei' : '';
+    return v ? { v, num: r.num, rot: r.rot, tipo: r.selo } : null;
+  } catch (x) { return null; }
+}
+const situacao = m => (E.situacao || {})[m.cod] || (sitAuto(m) || {}).v || '';
 const fechada = m => /^(passei|reprovei)$/.test(situacao(m));
 function botoesSituacao(m) {
-  const s = situacao(m);
-  let sug = '';
-  try { const r = m.media && m.media.campos ? resultado(m) : null; sug = r && r.selo === 'Aprovado' ? 'passei' : r && r.selo === 'Exame' ? 'exame' : r && r.selo === 'Reprovado' ? 'reprovei' : ''; } catch (x) {}
-  return `<div class="msit" role="group" aria-label="Como terminou ${esc(m.cod)}">${SITUACOES.map(([k, t]) => `<button type="button" class="sit ${k}${s === k ? ' on' : ''}${!s && sug === k ? ' sug' : ''}" data-sit="${esc(m.cod)}" data-v="${k}" aria-pressed="${s === k}"${!s && sug === k ? ' title="É o que a conta das suas notas diz"' : ''}>${t}</button>`).join('')}</div>`;
+  const manual = (E.situacao || {})[m.cod] || '', auto = sitAuto(m), s = situacao(m);
+  const idx = Math.max(0, SITUACOES.findIndex(x => x[0] === s));
+  const aviso = manual
+    ? `<span class="sitinfo">Você marcou à mão. <button type="button" class="sitauto" data-sitauto="${esc(m.cod)}">Voltar ao automático</button></span>`
+    : auto
+      ? `<span class="sitinfo"><i class="pulso"></i>Automático pelas suas notas: ${esc(auto.tipo.toLowerCase())}${auto.v === 'passei' && auto.num ? ' (média ' + esc(auto.num) + ')' : ''}</span>`
+      : `<span class="sitinfo">Digite as notas na página da matéria e isso se marca sozinho.</span>`;
+  return `<div class="msit"><div class="seg${s ? '' : ' vazio'}" role="group" aria-label="Como terminou ${esc(m.cod)}" style="--i:${idx}">${s ? '<span class="seg-luz ' + s + '"></span>' : ''}${SITUACOES.map(([k, t]) => `<button type="button" class="${s === k ? 'on' : ''}" data-sit="${esc(m.cod)}" data-v="${k}" aria-pressed="${s === k}">${t}</button>`).join('')}</div>${aviso}</div>`;
 }
 function vMaterias() {
   const hoje = hojeISO();
@@ -138,7 +150,7 @@ function vMaterias() {
     const s = situacao(m);
     return `<div class="mcard${fechada(m) ? ' fim' : ''}" style="--c:${esc(m.cor)}"><a class="mlink" href="#m-${esc(m.cod)}">
       <div class="mtopo"><span class="micone">${esc(sigla(m))}</span><span><span class="mcod">${esc(m.cod)}</span><span class="mnome">${esc(m.nome)}</span></span><span class="monde">${esc(m.onde || '')}</span></div>
-      <div class="mtick${urg ? ' urg' : ''}">${p ? `<span class="cnt">${f === 0 ? 'hoje' : f}${f ? `<small>${f === 1 ? 'dia' : 'dias'}</small>` : ''}</span><span><span class="mquando">${esc(rotulo(p.d))}</span><span class="mtt">${esc(p.t)}</span></span>` : '<span class="cnt">–</span><span><span class="mquando">Sem prazos</span><span class="mtt">Nada marcado pela frente</span></span>'}</div>
+      <div class="mtick${urg ? ' urg' : ''}">${p ? `${f === 0 ? '<span class="cnt hoje"><b>!</b><small>hoje</small></span>' : `<span class="cnt">${f}<small>${f === 1 ? 'dia' : 'dias'}</small></span>`}<span><span class="mquando">${esc(rotulo(p.d))}</span><span class="mtt">${esc(p.t)}</span></span>` : '<span class="cnt">–</span><span><span class="mquando">Sem prazos</span><span class="mtt">Nada marcado pela frente</span></span>'}</div>
       <div class="mrodape"><svg class="anel" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle cx="15" cy="15" r="12" fill="none" stroke="${esc(m.cor)}" stroke-width="4" stroke-linecap="round" stroke-opacity="${pct ? 1 : 0}" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${feitos} de ${tot} assuntos estudados</div></a>${s ? `<span class="mselo ${s}">${esc(SITUACOES.find(x => x[0] === s)[1])}</span>` : ''}${botoesSituacao(m)}</div>`;
   };
   const grupos = {}, prontas = []; materias().forEach(m => fechada(m) ? prontas.push(m) : (grupos[m.sem || 'Sem semestre'] ||= []).push(m));
@@ -299,8 +311,11 @@ function listaCat(g) {
 function desenharGrade() { const v = $('#vista'), y = scrollY; v.innerHTML = vGrade(); scrollTo(0, y); }
 function mexerGrade(f) { f(gAtiva()); salvar(); desenharGrade(); }
 document.addEventListener('click', e => {
+  const sa = e.target.closest('[data-sitauto]');
+  if (sa) { e.preventDefault(); delete (E.situacao || {})[sa.dataset.sitauto]; salvar(); const y = scrollY; render(); scrollTo(0, y); return; }
   const sb = e.target.closest('[data-sit]');
-  if (sb) { e.preventDefault(); E.situacao ||= {}; const c = sb.dataset.sit, v = sb.dataset.v; if (E.situacao[c] === v) delete E.situacao[c]; else E.situacao[c] = v; salvar(); const y = scrollY; render(); scrollTo(0, y); return; }
+  if (sb) { e.preventDefault(); E.situacao ||= {}; const c = sb.dataset.sit, v = sb.dataset.v; const m = materias().find(x => x.cod === c), au = m && sitAuto(m);
+    if ((au && au.v === v) || E.situacao[c] === v) delete E.situacao[c]; else E.situacao[c] = v; salvar(); const y = scrollY; render(); scrollTo(0, y); return; }
   const b = e.target.closest('[data-gaba],[data-gnova],[data-gdup],[data-gapaga],[data-ggrupo],[data-gpoe],[data-gtira]'); if (!b || !GRADE) return;
   const d = b.dataset;
   if (d.gaba) { E.grades.ativa = d.gaba; salvar(); desenharGrade(); }
@@ -348,7 +363,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   const a = e.target;
-  if (a.dataset.nota) { (E.notas[a.dataset.nota] ||= {})[a.dataset.k] = a.value; const m = porCod(a.dataset.nota); $('#res-' + CSS.escape(m.cod)).innerHTML = resHTML(m); }
+  if (a.dataset.nota) { (E.notas[a.dataset.nota] ||= {})[a.dataset.k] = a.value; const m = porCod(a.dataset.nota); $('#res-' + CSS.escape(m.cod)).innerHTML = resHTML(m); const ss = $('.sitsec'); if (ss) ss.innerHTML = '<h2>Como terminou</h2>' + botoesSituacao(m); }
 });
 document.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.nota) salvar(); });
 document.addEventListener('click', async e => {
